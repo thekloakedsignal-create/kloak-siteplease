@@ -1,0 +1,9 @@
+{
+  "name": "kloak-siteplease",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static chat UI for a vLLM OpenAI-compatible server",
+  "scripts": {
+    "start": "node -e \"const http=require('http'),fs=require('fs'),path=require('path');const types={'.html':'text/html; charset=utf-8','.txt':'text/plain; charset=utf-8','.md':'text/markdown; charset=utf-8'};http.createServer((req,res)=>{let p=decodeURIComponent(req.url.split('?')[0]);if(p==='/')p='/index.html';const f=path.join(process.cwd(),p);if(!f.startsWith(process.cwd())){res.writeHead(403);return res.end();}fs.readFile(f,(err,data)=>{if(err){res.writeHead(404);return res.end('Not found');}res.writeHead(200,{'Content-Type':types[path.extname(f)]||'application/octet-stream'});res.end(data);});}).listen(process.env.PORT||3000,'0.0.0.0',()=>console.log('Serving on port '+(process.env.PORT||3000)));\""
+  }
+}
